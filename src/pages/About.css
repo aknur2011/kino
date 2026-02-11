@@ -1,0 +1,38 @@
+.rkAbout {
+  padding: 40px 0 60px;
+}
+
+.rkAboutCard {
+  padding: 36px 36px 40px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.rkAboutCard h1 {
+  margin: 0 0 16px;
+  font-family: var(--font-display);
+  font-size: 32px;
+  letter-spacing: 0.02em;
+}
+
+.rkAboutCard p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.rkAboutCard ul {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rkAboutCard li {
+  padding-left: 4px;
+}

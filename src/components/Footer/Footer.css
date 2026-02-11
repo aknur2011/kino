@@ -1,0 +1,73 @@
+.rkFooter {
+  margin-top: auto;
+  padding: 24px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: linear-gradient(180deg, transparent 0%, rgba(3, 7, 18, 0.6) 100%);
+}
+
+.rkFooterInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+}
+
+.rkFooterLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rkFooterLogo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.rkFooterInner strong {
+  font-family: var(--font-display);
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.rkFooterSub {
+  font-size: 12px;
+  color: var(--muted2);
+  margin-top: 2px;
+}
+
+.rkFooterRight {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+
+.rkFooterRight a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  transition: opacity 0.2s ease;
+}
+
+.rkFooterRight a:hover {
+  opacity: 0.85;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--muted2);
+}
+
+@media (max-width: 680px) {
+  .rkFooterInner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

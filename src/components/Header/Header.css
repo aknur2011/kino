@@ -1,0 +1,142 @@
+.rkHeader {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: linear-gradient(180deg, rgba(3, 7, 18, 0.98) 0%, rgba(3, 7, 18, 0.92) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+.rkHeaderInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 0;
+}
+
+.rkLogoBlock {
+  display: flex;
+  align-items: center;
+}
+
+.rkLogo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.rkLogo:hover {
+  opacity: 0.9;
+}
+
+.rkLogoImg {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+}
+
+.rkLogoText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rkLogoName {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+
+.rkLogoAccent {
+  color: var(--accent);
+}
+
+.rkLogoSub {
+  font-size: 11px;
+  color: var(--muted2);
+  font-weight: 500;
+}
+
+.rkNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.rkLink {
+  position: relative;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 8px 14px;
+  border-radius: 10px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.rkLink:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.rkLink.active {
+  color: var(--text);
+  background: rgba(255, 206, 84, 0.1);
+}
+
+.rkLink.active::after {
+  content: '';
+  position: absolute;
+  bottom: 4px;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-pink));
+  border-radius: 999px;
+}
+
+.rkAdminLink {
+  padding: 6px 12px;
+  border: 1px solid rgba(255, 206, 84, 0.4);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.rkAdminLink.active {
+  background: rgba(255, 206, 84, 0.15);
+}
+
+@media (max-width: 680px) {
+  .rkHeaderInner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+  }
+
+  .rkLogoImg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .rkLogoName {
+    font-size: 20px;
+  }
+
+  .rkNav {
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .rkLink {
+    font-size: 12px;
+    padding: 6px 10px;
+  }
+}

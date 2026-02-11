@@ -1,0 +1,36 @@
+.rkPage {
+  padding: 40px 0 60px;
+}
+
+.rkPageHead {
+  margin-bottom: 32px;
+}
+
+.rkPageHead h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: 36px;
+  letter-spacing: 0.02em;
+}
+
+.rkPageHead p {
+  margin: 0;
+  font-size: 16px;
+  color: var(--muted);
+}
+
+.rkList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.rkList > * {
+  animation: fadeInUp 0.5s ease-out backwards;
+}
+
+.rkList > *:nth-child(1) { animation-delay: 0.05s; }
+.rkList > *:nth-child(2) { animation-delay: 0.1s; }
+.rkList > *:nth-child(3) { animation-delay: 0.15s; }
+.rkList > *:nth-child(4) { animation-delay: 0.2s; }
+.rkList > *:nth-child(5) { animation-delay: 0.25s; }
