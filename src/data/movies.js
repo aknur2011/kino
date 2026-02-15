@@ -11,7 +11,7 @@ export const movies = [
     duration: 111,
     rating: 8.2,
     ageLimit: '12+',
-    poster: 'https://images.kinopoisk.cloud/posters/5456822.jpg',
+    poster: 'https://www.kino-teatr.ru/movie/posters/big/7/169167.jpg',
     description:
       'Продолжение истории о семейных традициях и современных вызовах в казахской культуре.',
   },
@@ -22,7 +22,7 @@ export const movies = [
     duration: 106,
     rating: 7.8,
     ageLimit: '16+',
-    poster: 'https://kinokz.net/uploads/posts/2024-12/1734508682_polchanki-poster.jpg',
+    poster: 'https://www.kino-teatr.ru/movie/posters/big/5/169765.jpg',
     description:
       'Захватывающий боевик о специальном отряде, который противостоит опасной преступной группировке.',
   },
@@ -44,7 +44,7 @@ export const movies = [
     duration: 105,
     rating: 8.6,
     ageLimit: '12+',
-    poster: 'https://avatars.mds.yandex.net/get-kinopoisk-image/10812607/91e5c9ea-4f5c-4f37-8f7e-0e7c5b2e3e5d/orig',
+    poster: 'https://www.kino-teatr.ru/movie/posters/big/5/168355.jpg',
     description:
       'Трогательная история о материнской любви, семейных ценностях и поиске смысла жизни.',
   },
@@ -55,7 +55,7 @@ export const movies = [
     duration: 105,
     rating: 7.9,
     ageLimit: '16+',
-    poster: 'https://kinokz.net/uploads/posts/2024-11/1732180495_tatyanakabulu-poster.jpg',
+    poster: 'https://www.kino-teatr.ru/movie/posters/big/4/169684.jpg',
     description:
       'Драматическая история о судьбе женщины в традиционном кыргызском обществе.',
   },
@@ -66,7 +66,7 @@ export const movies = [
     duration: 98,
     rating: 7.7,
     ageLimit: '6+',
-    poster: 'https://avatars.mds.yandex.net/get-kinopoisk-image/10893610/c7e8f1f0-7c7a-4f2f-9e2f-0e3b1e9c0e1d/orig',
+    poster: 'https://www.kino-teatr.ru/movie/posters/big/9/168839.jpg',
     description:
       'Добрая семейная история о мечтах, дружбе и преодолении трудностей.',
   },

@@ -70,3 +70,30 @@
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  .rkContacts {
+    padding: 24px 0 40px;
+    gap: 20px;
+  }
+
+  .rkContactsLeft h1 {
+    font-size: 24px;
+  }
+
+  .rkContactsLeft .rkMuted {
+    font-size: 14px;
+  }
+
+  .rkContactsList {
+    font-size: 14px;
+  }
+
+  .rkContactsRight {
+    padding: 20px 20px 24px;
+  }
+
+  .rkContactsRight h2 {
+    font-size: 18px;
+  }
+}

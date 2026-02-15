@@ -19,6 +19,105 @@
   }
 }
 
+/* Tablet */
+@media (max-width: 768px) {
+  .layout {
+    padding: 20px 0 32px;
+  }
+
+  .seatMap {
+    padding: 20px 20px 24px;
+  }
+
+  .header h1 {
+    font-size: 24px;
+  }
+
+  .booking {
+    position: static;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .layout {
+    padding: 16px 0 24px;
+  }
+
+  .seatMap {
+    padding: 16px 16px 20px;
+  }
+
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .header h1 {
+    font-size: 20px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+  }
+
+  .screen {
+    padding: 10px 16px;
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    margin-bottom: 20px;
+  }
+
+  .hall {
+    padding: 14px 12px;
+    gap: 4px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .row {
+    gap: 4px;
+    justify-content: flex-start;
+  }
+
+  .seat {
+    width: 28px;
+    height: 24px;
+    font-size: 10px;
+    flex-shrink: 0;
+  }
+
+  .rowLabel {
+    width: 20px;
+    font-size: 10px;
+  }
+
+  .legend {
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .booking {
+    padding: 20px 20px 24px;
+  }
+
+  .booking h2 {
+    font-size: 18px;
+  }
+
+  .form input {
+    padding: 14px 16px;
+    font-size: 16px;
+  }
+
+  .submitBtn {
+    padding: 16px;
+    font-size: 16px;
+  }
+}
+
 /* ===== NOT FOUND ===== */
 .notFound {
   padding: 40px;

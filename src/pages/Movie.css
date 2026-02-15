@@ -106,13 +106,61 @@
   font-size: 13px;
 }
 
-@media (max-width: 760px) {
+/* Tablet */
+@media (max-width: 768px) {
+  .rkMoviePage {
+    padding: 24px 0 48px;
+  }
+
   .rkMovieTop {
-    grid-template-columns: 1fr;
+    grid-template-columns: 220px minmax(0, 1fr);
     gap: 20px;
   }
 
   .rkMovieInfo h1 {
     font-size: 26px;
+  }
+
+  .rkShowGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width: 560px) {
+  .rkMoviePage {
+    padding: 20px 0 40px;
+  }
+
+  .rkMovieTop {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .rkMoviePoster {
+    max-height: 320px;
+  }
+
+  .rkMoviePoster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .rkMovieInfo h1 {
+    font-size: clamp(20px, 6vw, 24px);
+  }
+
+  .rkChips {
+    gap: 6px;
+  }
+
+  .rkShowGrid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .rkShowCard {
+    padding: 16px;
   }
 }

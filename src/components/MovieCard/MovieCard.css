@@ -103,12 +103,71 @@
   justify-content: flex-end;
 }
 
-@media (max-width: 720px) {
+/* Tablet */
+@media (max-width: 768px) {
+  .rkMovieCard {
+    grid-template-columns: 160px minmax(0, 1fr);
+    min-height: 200px;
+  }
+
+  .rkBody {
+    padding: 14px 16px 16px;
+  }
+
+  .rkTitle {
+    font-size: 18px;
+  }
+
+  .rkDesc {
+    min-height: 36px;
+    font-size: 12px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
   .rkMovieCard {
     grid-template-columns: 1fr;
+    min-height: auto;
+  }
+
+  .rkMovieCard:hover {
+    transform: none;
   }
 
   .rkPoster {
-    height: 220px;
+    height: 200px;
+    min-height: 200px;
+  }
+
+  .rkPoster img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .rkBody {
+    padding: 14px 16px 16px;
+  }
+
+  .rkTitle {
+    font-size: 18px;
+  }
+
+  .rkMeta {
+    font-size: 12px;
+  }
+
+  .rkDesc {
+    min-height: auto;
+    font-size: 12px;
+  }
+
+  .rkTimes {
+    gap: 6px;
+  }
+
+  .rkActions .btn {
+    width: 100%;
+    padding: 12px;
   }
 }

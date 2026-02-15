@@ -34,19 +34,26 @@ body {
   font-weight: 400;
   color: var(--text);
   background: 
-    radial-gradient(ellipse 120% 80% at 50% -20%, rgba(30, 42, 74, 0.9) 0%, transparent 50%),
-    radial-gradient(circle at 80% 50%, rgba(30, 41, 59, 0.6) 0%, transparent 40%),
-    url('/cinema-bg.png') center/cover fixed,
+    linear-gradient(to bottom, rgba(3, 7, 18, 0.92) 0%, rgba(3, 7, 18, 0.88) 100%),
+    url('/cinema-building.jpg') center/cover fixed,
     var(--bg);
   min-height: 100vh;
-  background-blend-mode: normal, normal, overlay, normal;
+  min-height: 100dvh;
+  background-blend-mode: normal, normal;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+@media (max-width: 768px) {
+  body {
+    background-attachment: scroll;
+  }
 }
 
 body::before {
   content: '';
   position: fixed;
   inset: 0;
-  background: rgba(3, 7, 18, 0.85);
+  background: rgba(3, 7, 18, 0.75);
   pointer-events: none;
   z-index: -1;
 }
@@ -59,11 +66,25 @@ a {
   color: inherit;
 }
 
+button, a, [role="button"] {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ===== RESPONSIVE BREAKPOINTS ===== */
+/* xs: 0-479, sm: 480-767, md: 768-1023, lg: 1024+, xl: 1280+ */
+
 /* ===== LAYOUT ===== */
 .container {
   max-width: 1160px;
   margin: 0 auto;
   padding: 0 20px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 16px;
+  }
 }
 
 /* ===== BUTTONS ===== */
@@ -90,6 +111,12 @@ a {
 
 .btn:active {
   transform: translateY(0);
+}
+
+@media (hover: none) {
+  .btn:hover {
+    transform: none;
+  }
 }
 
 .btnPrimary {

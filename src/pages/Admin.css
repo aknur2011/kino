@@ -201,3 +201,46 @@
     margin-left: auto;
   }
 }
+
+@media (max-width: 480px) {
+  .rkAdmin {
+    padding: 16px 0 24px;
+  }
+
+  .rkAdminAuth {
+    margin-top: 40px;
+    padding: 24px 20px 28px;
+  }
+
+  .rkAdminAuth h1 {
+    font-size: 20px;
+  }
+
+  .rkAdminSidebar {
+    padding: 16px 12px;
+    gap: 6px;
+  }
+
+  .rkSidebarBtn {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+
+  .rkAdminContent {
+    padding: 20px 16px 24px;
+  }
+
+  .rkAdminPanel h1 {
+    font-size: 20px;
+  }
+
+  .rkAdminForm {
+    grid-template-columns: 1fr;
+  }
+
+  .rkAdminListItem {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+}
