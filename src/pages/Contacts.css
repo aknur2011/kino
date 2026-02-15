@@ -6,8 +6,13 @@
   align-items: start;
 }
 
+.rkContactsLeft {
+  display: grid;
+  gap: 18px;
+}
+
 .rkContactsLeft h1 {
-  margin: 0 0 12px;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 32px;
   letter-spacing: 0.02em;
@@ -19,29 +24,74 @@
   margin: 0;
 }
 
-.rkContactsList {
-  list-style: none;
-  padding: 0;
-  margin: 20px 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  font-size: 15px;
+.rkContactsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.rkContactsList a {
+.rkContactCard {
+  padding: 18px 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 152px;
+}
+
+.rkContactCard h2 {
+  margin: 0;
+  font-size: 18px;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.rkContactCard p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.rkContactCard a {
   color: var(--accent);
   text-decoration: none;
   font-weight: 600;
+  font-size: 15px;
+  width: fit-content;
+  word-break: break-word;
   transition: opacity 0.2s ease;
 }
 
-.rkContactsList a:hover {
+.rkContactCard a:hover {
   opacity: 0.85;
+}
+
+.rkVisitCard {
+  padding: 22px 22px 24px;
+}
+
+.rkVisitCard h2 {
+  margin: 0 0 10px;
+  font-size: 22px;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.rkVisitList {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
 }
 
 .rkContactsRight {
   padding: 24px 28px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .rkContactsRight h2 {
@@ -60,9 +110,58 @@
   margin-bottom: 0;
 }
 
+.rkSupportBox {
+  margin-top: 4px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rkSupportBox h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rkContactAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  min-height: 40px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 206, 84, 0.45);
+  color: var(--text);
+  background: rgba(255, 206, 84, 0.1);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.rkContactAction:hover {
+  background: rgba(255, 206, 84, 0.16);
+  border-color: rgba(255, 206, 84, 0.65);
+}
+
 .rkSuccess {
   color: var(--success);
   font-weight: 600;
+}
+
+@media (max-width: 980px) {
+  .rkContactsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .rkContactCard {
+    min-height: 0;
+  }
 }
 
 @media (max-width: 860px) {
@@ -77,6 +176,10 @@
     gap: 20px;
   }
 
+  .rkContactsLeft {
+    gap: 14px;
+  }
+
   .rkContactsLeft h1 {
     font-size: 24px;
   }
@@ -85,15 +188,56 @@
     font-size: 14px;
   }
 
-  .rkContactsList {
-    font-size: 14px;
+  .rkContactCard {
+    padding: 16px 14px 18px;
+  }
+
+  .rkContactCard h2 {
+    font-size: 16px;
+  }
+
+  .rkContactCard a,
+  .rkContactCard p {
+    font-size: 13px;
+  }
+
+  .rkVisitCard {
+    padding: 18px 16px 20px;
+  }
+
+  .rkVisitCard h2 {
+    font-size: 20px;
+  }
+
+  .rkVisitList {
+    font-size: 13px;
+    padding-left: 18px;
   }
 
   .rkContactsRight {
     padding: 20px 20px 24px;
+    gap: 14px;
   }
 
   .rkContactsRight h2 {
     font-size: 18px;
+  }
+
+  .rkContactAction {
+    width: 100%;
+  }
+}
+
+@media (max-width: 360px) {
+  .rkContacts {
+    gap: 16px;
+  }
+
+  .rkContactsLeft h1 {
+    font-size: 22px;
+  }
+
+  .rkContactsRight {
+    padding: 18px 14px 20px;
   }
 }

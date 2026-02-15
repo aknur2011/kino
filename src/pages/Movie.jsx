@@ -1,14 +1,26 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useCinema } from '../context/CinemaContext';
 import './Movie.css';
 
 export default function Movie() {
   const { movieId } = useParams();
-  const { movies, showtimes, halls } = useCinema();
+  const { movies, showtimesByMovie, halls } = useCinema();
 
   const movie = movies.find((m) => m.id === movieId);
-  const movieShows = showtimes.filter((s) => s.movieId === movieId);
+  const movieShows = useMemo(() => showtimesByMovie[movieId] || [], [movieId, showtimesByMovie]);
+  const movieStats = useMemo(() => {
+    if (movieShows.length === 0) {
+      return { halls: 0, minPrice: 0, maxPrice: 0 };
+    }
+    const prices = movieShows.map((show) => show.price);
+    const hallCount = new Set(movieShows.map((show) => show.hallId)).size;
+    return {
+      halls: hallCount,
+      minPrice: Math.min(...prices),
+      maxPrice: Math.max(...prices),
+    };
+  }, [movieShows]);
 
   if (!movie) {
     return (
@@ -38,6 +50,14 @@ export default function Movie() {
             <span className="pill">{movie.ageLimit}</span>
           </div>
           <p className="rkMovieDesc">{movie.description}</p>
+          <div className="rkMovieSummary">
+            <span>Сеансов: {movieShows.length}</span>
+            <span>Залов: {movieStats.halls}</span>
+            <span>
+              Цена: {movieStats.minPrice}
+              {movieStats.maxPrice !== movieStats.minPrice ? `–${movieStats.maxPrice}` : ''} сом
+            </span>
+          </div>
           <Link to="/afisha" className="rkBack">
             ← Назад в афишу
           </Link>
@@ -55,7 +75,7 @@ export default function Movie() {
                 <div className="rkShowTime">{s.time}</div>
                 <div className="rkMuted">{hall ? hall.name : 'Зал'}</div>
                 <div className="rkPrice">{s.price} сом</div>
-                <Link className="btn btnPrimary" to={`/movie/${movie.id}/showtime/${s.id}`}>
+                <Link className="btn btnPrimary" to={`/movie/${movie.id}/showtime/${s.id}`} aria-label={`Выбрать места на сеанс ${s.time}`}>
                   Выбрать места
                 </Link>
               </article>
@@ -66,4 +86,3 @@ export default function Movie() {
     </main>
   );
 }
-

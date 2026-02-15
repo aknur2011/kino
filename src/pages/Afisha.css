@@ -3,7 +3,7 @@
 }
 
 .rkPageHead {
-  margin-bottom: 32px;
+  margin-bottom: 22px;
 }
 
 .rkPageHead h1 {
@@ -17,6 +17,48 @@
   margin: 0;
   font-size: 16px;
   color: var(--muted);
+}
+
+.rkFilters {
+  margin-bottom: 14px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.rkFilterField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted2);
+  font-weight: 600;
+}
+
+.rkFilterField input,
+.rkFilterField select {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(2, 6, 23, 0.8);
+  padding: 10px 12px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: var(--font-body);
+  outline: none;
+}
+
+.rkFilterField input:focus,
+.rkFilterField select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(255, 206, 84, 0.2);
+}
+
+.rkResultCount {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--muted2);
 }
 
 .rkList {
@@ -36,6 +78,51 @@
 .rkList > *:nth-child(5) { animation-delay: 0.25s; }
 .rkList > *:nth-child(6) { animation-delay: 0.3s; }
 
+.rkEmptyState {
+  padding: 28px 24px;
+  text-align: center;
+  display: grid;
+  gap: 10px;
+}
+
+.rkEmptyState h2 {
+  margin: 0;
+  font-size: 24px;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.rkEmptyState p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.rkEmptyState .btn {
+  justify-self: center;
+  margin-top: 4px;
+}
+
+@media (max-width: 980px) {
+  .rkFilters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rkFilterField:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .rkFilters {
+    grid-template-columns: 1fr;
+  }
+
+  .rkFilterField:last-child {
+    grid-column: auto;
+  }
+}
+
 @media (max-width: 768px) {
   .rkPage {
     padding: 28px 0 48px;
@@ -43,6 +130,10 @@
 
   .rkPageHead h1 {
     font-size: clamp(26px, 6vw, 32px);
+  }
+
+  .rkFilters {
+    padding: 14px;
   }
 }
 
@@ -63,7 +154,37 @@
     font-size: 14px;
   }
 
+  .rkFilters {
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .rkFilterField input,
+  .rkFilterField select {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .rkResultCount {
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+
   .rkList {
     gap: 16px;
+  }
+
+  .rkEmptyState {
+    padding: 20px 16px;
+  }
+
+  .rkEmptyState h2 {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .rkEmptyState .btn {
+    width: 100%;
   }
 }

@@ -18,11 +18,21 @@ export default function SeatSelection() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  const bookedSeats = useMemo(() => {
-    return bookings
-      .filter((b) => b.showtimeId === showtimeId)
-      .flatMap((b) => b.seats);
+  const bookedSeatSet = useMemo(() => {
+    return new Set(
+      bookings
+        .filter((booking) => booking.showtimeId === showtimeId)
+        .flatMap((booking) => booking.seats),
+    );
   }, [bookings, showtimeId]);
+  const activeSelectedSeats = useMemo(
+    () => selectedSeats.filter((seat) => !bookedSeatSet.has(seat)),
+    [bookedSeatSet, selectedSeats],
+  );
+  const selectedSeatSet = useMemo(
+    () => new Set(activeSelectedSeats),
+    [activeSelectedSeats],
+  );
 
   if (!movie || !showtime || !hall) {
     return (
@@ -38,7 +48,7 @@ export default function SeatSelection() {
   }
 
   const seatId = (r, c) => `${r}-${c}`;
-  const isSeatBooked = (id) => bookedSeats.includes(id);
+  const isSeatBooked = (id) => bookedSeatSet.has(id);
 
   const toggleSeat = (id) => {
     if (isSeatBooked(id)) return;
@@ -47,12 +57,12 @@ export default function SeatSelection() {
     );
   };
 
-  const totalPrice = selectedSeats.length * showtime.price;
+  const totalPrice = activeSelectedSeats.length * showtime.price;
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setError('');
-    if (!selectedSeats.length) {
+    if (!activeSelectedSeats.length) {
       setError('Выберите хотя бы одно место');
       return;
     }
@@ -60,13 +70,22 @@ export default function SeatSelection() {
       setError('Заполните имя и email');
       return;
     }
+    if (!/^\S+@\S+\.\S+$/.test(email.trim())) {
+      setError('Введите корректный email');
+      return;
+    }
     setIsSubmitting(true);
     const booking = bookSeats({
       showtimeId,
-      seats: selectedSeats,
+      seats: activeSelectedSeats,
       customerName: name.trim(),
       customerEmail: email.trim(),
     });
+    if (!booking) {
+      setIsSubmitting(false);
+      setError('Некоторые места уже заняты. Обновите выбор и попробуйте снова.');
+      return;
+    }
     setTimeout(() => {
       setIsSubmitting(false);
       navigate('/contacts', { state: { bookingId: booking.id } });
@@ -101,7 +120,7 @@ export default function SeatSelection() {
               {Array.from({ length: hall.cols }, (_, c) => {
                 const id = seatId(r + 1, c + 1);
                 const booked = isSeatBooked(id);
-                const selected = selectedSeats.includes(id);
+                const selected = selectedSeatSet.has(id);
                 return (
                   <button
                     key={id}
@@ -129,9 +148,12 @@ export default function SeatSelection() {
       <aside className={`${styles.booking} card`}>
         <h2>Оформление заказа</h2>
         <p className={styles.summary}>
-          Билетов: <strong>{selectedSeats.length}</strong> · Итого:{' '}
+          Билетов: <strong>{activeSelectedSeats.length}</strong> · Итого:{' '}
           <strong>{totalPrice} сом</strong>
         </p>
+        {activeSelectedSeats.length > 0 && (
+          <p className={styles.selectedSeats}>Места: {activeSelectedSeats.join(', ')}</p>
+        )}
         <form onSubmit={handleSubmit} className={styles.form}>
           <label>
             Имя

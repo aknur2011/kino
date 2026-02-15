@@ -1,28 +1,74 @@
 .rkAbout {
-  padding: 40px 0 60px;
+  padding: 40px 0 64px;
+  display: grid;
+  gap: 20px;
 }
 
-.rkAboutCard {
-  padding: 36px 36px 40px;
-  max-width: 720px;
-  margin: 0 auto;
+.rkAboutHero {
+  padding: 34px 36px;
 }
 
-.rkAboutCard h1 {
+.rkAboutHero h1 {
   margin: 0 0 16px;
   font-family: var(--font-display);
-  font-size: 32px;
+  font-size: clamp(30px, 4vw, 38px);
   letter-spacing: 0.02em;
 }
 
-.rkAboutCard p {
-  margin: 0 0 16px;
+.rkAboutLead {
+  margin: 0 0 12px;
   color: var(--muted);
-  font-size: 15px;
+  font-size: 16px;
+  max-width: 760px;
   line-height: 1.6;
 }
 
-.rkAboutCard ul {
+.rkAboutMeta {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.rkAboutGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.rkAboutFeature {
+  padding: 22px 20px 24px;
+}
+
+.rkAboutFeature h2 {
+  margin: 0 0 10px;
+  font-size: 20px;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.rkAboutFeature p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.rkAboutDetails {
+  padding: 28px 30px 32px;
+}
+
+.rkAboutDetails h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+  font-family: var(--font-display);
+  letter-spacing: 0.03em;
+}
+
+.rkAboutDetails ul {
   margin: 0;
   padding-left: 22px;
   color: var(--text);
@@ -33,39 +79,112 @@
   gap: 8px;
 }
 
-.rkAboutCard li {
+.rkAboutDetails li {
   padding-left: 4px;
+}
+
+@media (max-width: 980px) {
+  .rkAboutGrid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 768px) {
   .rkAbout {
     padding: 32px 0 48px;
+    gap: 16px;
   }
 
-  .rkAboutCard {
-    padding: 28px 24px 32px;
+  .rkAboutHero {
+    padding: 26px 24px;
   }
 
-  .rkAboutCard h1 {
-    font-size: 26px;
+  .rkAboutHero h1 {
+    font-size: 28px;
+  }
+
+  .rkAboutLead {
+    font-size: 15px;
+  }
+
+  .rkAboutFeature {
+    padding: 20px 18px 22px;
+  }
+
+  .rkAboutFeature h2 {
+    font-size: 18px;
+  }
+
+  .rkAboutDetails {
+    padding: 24px 22px 28px;
+  }
+
+  .rkAboutDetails h2 {
+    font-size: 22px;
   }
 }
 
 @media (max-width: 480px) {
   .rkAbout {
     padding: 24px 0 40px;
+    gap: 14px;
   }
 
-  .rkAboutCard {
-    padding: 24px 20px 28px;
+  .rkAboutHero {
+    padding: 22px 18px;
   }
 
-  .rkAboutCard h1 {
-    font-size: 22px;
+  .rkAboutHero h1 {
+    font-size: 23px;
+    margin-bottom: 12px;
   }
 
-  .rkAboutCard p,
-  .rkAboutCard ul {
+  .rkAboutLead {
     font-size: 14px;
+  }
+
+  .rkAboutMeta {
+    font-size: 12px;
+  }
+
+  .rkAboutFeature {
+    padding: 18px 16px 20px;
+  }
+
+  .rkAboutFeature p {
+    font-size: 13px;
+  }
+
+  .rkAboutDetails {
+    padding: 20px 18px 22px;
+  }
+
+  .rkAboutDetails h2 {
+    font-size: 20px;
+  }
+
+  .rkAboutDetails ul {
+    font-size: 13px;
+    padding-left: 18px;
+  }
+}
+
+@media (max-width: 360px) {
+  .rkAboutHero {
+    padding: 18px 14px;
+  }
+
+  .rkAboutHero h1 {
+    font-size: 20px;
+  }
+
+  .rkAboutMeta {
+    font-size: 11px;
+  }
+
+  .rkAboutFeature,
+  .rkAboutDetails {
+    padding-left: 14px;
+    padding-right: 14px;
   }
 }

@@ -1,12 +1,24 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { useCinema } from '../context/CinemaContext';
 import MovieCard from '../components/MovieCard/MovieCard';
 import './Home.css';
 
 export default function Home() {
-  const { movies, showtimes } = useCinema();
+  const { movies, showtimes, showtimesByMovie } = useCinema();
   const topMovies = movies.slice(0, 3);
+  const stats = useMemo(() => {
+    const sessions = showtimes.length;
+    const prices = showtimes.map((showtime) => showtime.price);
+    const minPrice = prices.length ? Math.min(...prices) : 0;
+    const nearestTime = showtimes[0]?.time ?? '—';
+    return [
+      { label: 'Фильмов', value: movies.length },
+      { label: 'Сеансов в расписании', value: sessions },
+      { label: 'Ближайший сеанс', value: nearestTime },
+      { label: 'Цена от', value: `${minPrice} сом` },
+    ];
+  }, [movies.length, showtimes]);
 
   return (
     <main className="rkHome">
@@ -18,6 +30,14 @@ export default function Home() {
             Премьеры мирового уровня, комфортные залы, объёмный звук и покупка билетов
             без очередей. Выбери фильм → сеанс → места.
           </p>
+          <div className="rkHeroStats">
+            {stats.map((item) => (
+              <div key={item.label} className="rkHeroStatItem">
+                <span>{item.value}</span>
+                <small>{item.label}</small>
+              </div>
+            ))}
+          </div>
           <div className="rkHeroActions">
             <Link className="btn btnPrimary" to="/afisha">
               Открыть афишу
@@ -39,7 +59,7 @@ export default function Home() {
             <MovieCard
               key={m.id}
               movie={m}
-              showtimes={showtimes.filter((s) => s.movieId === m.id)}
+              showtimes={showtimesByMovie[m.id] || []}
             />
           ))}
         </div>

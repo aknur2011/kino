@@ -1,5 +1,5 @@
-import React from 'react';
-import { Navigate, Route, Routes } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Header from './components/Header/Header';
 import Footer from './components/Footer/Footer';
 import Home from './pages/Home';
@@ -12,9 +12,21 @@ import Admin from './pages/Admin';
 import { CinemaProvider } from './context/CinemaContext';
 import './App.css';
 
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+  }, [pathname]);
+
+  return null;
+}
+
 function App() {
   return (
     <CinemaProvider>
+      <ScrollToTop />
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />

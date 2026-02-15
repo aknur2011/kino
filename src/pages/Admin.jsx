@@ -22,6 +22,8 @@ export default function Admin() {
   const [tab, setTab] = useState('movies');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
+  const [notice, setNotice] = useState('');
+  const [noticeType, setNoticeType] = useState('ok');
 
   const [movieForm, setMovieForm] = useState({
     title: '',
@@ -58,12 +60,19 @@ export default function Admin() {
 
   const handleAddMovie = (e) => {
     e.preventDefault();
-    if (!movieForm.title.trim()) return;
+    if (!movieForm.title.trim() || !movieForm.genre.trim()) {
+      setNotice('Заполните название и жанр фильма.');
+      setNoticeType('error');
+      return;
+    }
     addMovie({
       ...movieForm,
       duration: Number(movieForm.duration) || 90,
-      rating: Number(movieForm.rating) || 7,
+      rating: Math.max(0, Math.min(10, Number(movieForm.rating) || 7)),
+      poster: movieForm.poster.trim() || '/cinema-building.jpg',
     });
+    setNotice('Фильм добавлен.');
+    setNoticeType('ok');
     setMovieForm({
       title: '',
       genre: '',
@@ -80,9 +89,11 @@ export default function Admin() {
     if (!hallForm.name.trim()) return;
     addHall({
       ...hallForm,
-      rows: Number(hallForm.rows) || 5,
-      cols: Number(hallForm.cols) || 8,
+      rows: Math.max(3, Number(hallForm.rows) || 5),
+      cols: Math.max(4, Number(hallForm.cols) || 8),
     });
+    setNotice('Зал добавлен.');
+    setNoticeType('ok');
     setHallForm({ name: '', rows: 5, cols: 8 });
   };
 
@@ -91,9 +102,25 @@ export default function Admin() {
     if (!showtimeForm.movieId || !showtimeForm.hallId || !showtimeForm.time) return;
     addShowtime({
       ...showtimeForm,
-      price: Number(showtimeForm.price) || 300,
+      price: Math.max(100, Number(showtimeForm.price) || 300),
     });
+    setNotice('Сеанс добавлен.');
+    setNoticeType('ok');
     setShowtimeForm({ movieId: '', hallId: '', time: '', price: '' });
+  };
+
+  const handleDeleteMovie = (id, title) => {
+    if (!window.confirm(`Удалить фильм "${title}" и все его сеансы?`)) return;
+    deleteMovie(id);
+    setNotice('Фильм удален.');
+    setNoticeType('ok');
+  };
+
+  const handleDeleteShowtime = (id) => {
+    if (!window.confirm('Удалить этот сеанс и связанные бронирования?')) return;
+    deleteShowtime(id);
+    setNotice('Сеанс удален.');
+    setNoticeType('ok');
   };
 
   if (!isAdmin) {
@@ -156,6 +183,11 @@ export default function Admin() {
       </aside>
 
       <section className="rkAdminContent card">
+        {notice && (
+          <p className={noticeType === 'error' ? 'rkAdminNotice rkAdminNoticeError' : 'rkAdminNotice'}>
+            {notice}
+          </p>
+        )}
         {tab === 'movies' && (
           <div className="rkAdminPanel">
             <h1>Фильмы</h1>
@@ -164,17 +196,20 @@ export default function Admin() {
                 placeholder="Название"
                 value={movieForm.title}
                 onChange={(e) => setMovieForm({ ...movieForm, title: e.target.value })}
+                required
               />
               <input
                 placeholder="Жанр"
                 value={movieForm.genre}
                 onChange={(e) => setMovieForm({ ...movieForm, genre: e.target.value })}
+                required
               />
               <input
                 placeholder="Длительность (мин)"
                 type="number"
                 value={movieForm.duration}
                 onChange={(e) => setMovieForm({ ...movieForm, duration: e.target.value })}
+                min="1"
               />
               <input
                 placeholder="Рейтинг"
@@ -182,6 +217,8 @@ export default function Admin() {
                 step="0.1"
                 value={movieForm.rating}
                 onChange={(e) => setMovieForm({ ...movieForm, rating: e.target.value })}
+                min="0"
+                max="10"
               />
               <input
                 placeholder="Возраст (12+)"
@@ -197,6 +234,7 @@ export default function Admin() {
                 placeholder="Описание"
                 value={movieForm.description}
                 onChange={(e) => setMovieForm({ ...movieForm, description: e.target.value })}
+                required
               />
               <button className="btn btnPrimary" type="submit">
                 Добавить фильм
@@ -208,7 +246,7 @@ export default function Admin() {
                   <div>
                     <strong>{m.title}</strong> · {m.genre} · {m.duration} мин
                   </div>
-                  <button className="rkAdminSmallLink" onClick={() => deleteMovie(m.id)}>
+                  <button className="rkAdminSmallLink" onClick={() => handleDeleteMovie(m.id, m.title)}>
                     удалить
                   </button>
                 </li>
@@ -225,18 +263,21 @@ export default function Admin() {
                 placeholder="Название зала"
                 value={hallForm.name}
                 onChange={(e) => setHallForm({ ...hallForm, name: e.target.value })}
+                required
               />
               <input
                 placeholder="Рядов"
                 type="number"
                 value={hallForm.rows}
                 onChange={(e) => setHallForm({ ...hallForm, rows: e.target.value })}
+                min="3"
               />
               <input
                 placeholder="Мест в ряду"
                 type="number"
                 value={hallForm.cols}
                 onChange={(e) => setHallForm({ ...hallForm, cols: e.target.value })}
+                min="4"
               />
               <button className="btn btnPrimary" type="submit">
                 Добавить зал
@@ -263,6 +304,7 @@ export default function Admin() {
                 onChange={(e) =>
                   setShowtimeForm({ ...showtimeForm, movieId: e.target.value })
                 }
+                required
               >
                 <option value="">Фильм</option>
                 {movies.map((m) => (
@@ -276,6 +318,7 @@ export default function Admin() {
                 onChange={(e) =>
                   setShowtimeForm({ ...showtimeForm, hallId: e.target.value })
                 }
+                required
               >
                 <option value="">Зал</option>
                 {halls.map((h) => (
@@ -285,11 +328,13 @@ export default function Admin() {
                 ))}
               </select>
               <input
-                placeholder="Время (18:30)"
+                placeholder="Время"
+                type="time"
                 value={showtimeForm.time}
                 onChange={(e) =>
                   setShowtimeForm({ ...showtimeForm, time: e.target.value })
                 }
+                required
               />
               <input
                 placeholder="Цена (сом)"
@@ -298,6 +343,7 @@ export default function Admin() {
                 onChange={(e) =>
                   setShowtimeForm({ ...showtimeForm, price: e.target.value })
                 }
+                min="100"
               />
               <button className="btn btnPrimary" type="submit">
                 Добавить сеанс
@@ -313,7 +359,7 @@ export default function Admin() {
                       <strong>{s.time}</strong> · {movie?.title ?? 'Фильм'} ·{' '}
                       {hall?.name ?? 'Зал'} · {s.price} сом
                     </div>
-                    <button className="rkAdminSmallLink" onClick={() => deleteShowtime(s.id)}>
+                    <button className="rkAdminSmallLink" onClick={() => handleDeleteShowtime(s.id)}>
                       удалить
                     </button>
                   </li>
